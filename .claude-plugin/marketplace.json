@@ -1,0 +1,14 @@
+{
+  "name": "embarko",
+  "owner": {
+    "name": "Embarko"
+  },
+  "description": "Plugins from Embarko",
+  "plugins": [
+    {
+      "name": "embarko-pages",
+      "source": "./plugins/embarko-pages",
+      "description": "Make an Embarko landing page from one sentence, with your AI."
+    }
+  ]
+}

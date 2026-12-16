@@ -1,0 +1,20 @@
+{
+  "name": "embarko",
+  "interface": {
+    "displayName": "Embarko"
+  },
+  "plugins": [
+    {
+      "name": "embarko-pages",
+      "source": {
+        "source": "local",
+        "path": "./plugins/embarko-pages"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

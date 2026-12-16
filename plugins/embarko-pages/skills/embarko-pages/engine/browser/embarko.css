@@ -1,0 +1,131 @@
+/* V4 sizing and colors, v7 local type. Include the two WOFF2 files and their OFL notices. */
+@font-face {
+  font-family: "Embarko Inter";
+  src: url("./inter-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Embarko Literata";
+  src: url("./literata-latin.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Embarko Sans Fallback";
+  src: local("Arial");
+  size-adjust: 107.12%;
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Embarko Serif Fallback";
+  src: local("Times New Roman");
+  size-adjust: 118.15%;
+  ascent-override: 99.62%;
+  descent-override: 26.07%;
+  line-gap-override: 0%;
+}
+:root {
+  --eb-sans: "Embarko Inter", "Embarko Sans Fallback", system-ui, sans-serif;
+  --eb-example: "Embarko Literata", "Embarko Serif Fallback", Georgia, serif;
+  --eb-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --eb-ink: #1a1916;
+  --eb-muted: #5f5a52;
+  --eb-paper: #fff;
+  --eb-stone: #f5f4f0;
+  --eb-sea: #2c6f8e;
+  --eb-sea-deep: #1c4f6e;
+  --eb-sea-soft: #e3eef3;
+  --eb-line: rgb(26 25 22 / 17%);
+  --eb-live: #16a34a;
+  --eb-picture: 16px;
+  --eb-section-gap: 240px;
+  --eb-heading: clamp(2.5rem, 3.8vw, 3.375rem);
+  --eb-display: clamp(2.25rem,5vw,4.5rem);
+  --eb-scene-gap: clamp(56px,7vw,104px);
+  --eb-gutter: clamp(18px,3vw,40px);
+  --eb-body: 1.125rem;
+  --eb-label: 0.875rem;
+  --eb-measure: 57ch;
+}
+@media (max-width: 760px) {
+  :root {
+    --eb-heading: 2rem;
+    --eb-display:clamp(2rem,9vw,2.5rem);
+    --eb-body: 1rem;
+    --eb-section-gap: 150px;
+  }
+}
+.eb-page {
+  font: 400 var(--eb-body)/1.5 var(--eb-sans);
+  color: var(--eb-ink);
+  background: var(--eb-paper);
+  accent-color: var(--eb-sea);
+  caret-color: var(--eb-sea-deep);
+  -webkit-font-smoothing: antialiased;
+}
+.eb-page ::selection {
+  color: var(--eb-ink);
+  background: var(--eb-sea-soft);
+}
+.eb-page :focus-visible {
+  outline: 3px solid var(--eb-sea-deep);
+  outline-offset: 4px;
+}
+.eb-heading {
+  margin: 0;
+  font: 500 var(--eb-heading)/1.02 var(--eb-sans);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.eb-heading em {
+  color: var(--eb-sea);
+  font-style: normal;
+}
+.eb-lead {
+  max-width: var(--eb-measure);
+  margin: 1.125rem 0 0;
+  color: var(--eb-muted);
+  font: 400 var(--eb-body)/1.5 var(--eb-sans);
+  text-wrap: pretty;
+}
+.eb-frame {
+  border-radius: var(--eb-picture);
+  overflow: clip;
+}
+.eb-action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--eb-ink);
+  color: var(--eb-paper);
+  border: 0;
+  border-radius: 99px;
+  padding: 0.75rem 1.25rem;
+  min-height: 44px;
+  font: 500 1rem/1.3 var(--eb-sans);
+  cursor: pointer;
+  text-decoration: none;
+}
+.eb-action:hover {
+  background: var(--eb-sea-deep);
+}
+.eb-action:disabled {
+  background: var(--eb-stone);
+  color: var(--eb-muted);
+  cursor: default;
+}
+.eb-address {
+  font: 400 var(--eb-label)/1.6 var(--eb-mono);
+  overflow-wrap: anywhere;
+  color: var(--eb-muted);
+  letter-spacing: 0;
+}
+.eb-value {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}

@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "engine": "0.2.0",
+  "updated": "2026-12-16",
+  "lessons": [
+    {
+      "id": "headings-say-what-the-section",
+      "lesson": "Headings say what the section is about",
+      "why": "One page opened its sections with lines like “Hand it over as it is” and “Which file has the green chair?”. The owner: headings should be about what is happening in the section or Embarko itself, not slang or marketing lines. A vague line makes a scanning visitor work. The wit is welcome in a card, a chat, a caption or the line below.",
+      "for": "every page",
+      "approved": "2026-12-16"
+    },
+    {
+      "id": "know-who-it-is-for",
+      "lesson": "Know who it is for, then talk to them",
+      "why": "The owner: identify the ideal customer of each page and think from their side. Will they like it? Do they understand what we are trying to do? Find their pain and speak to it. A first heading ended in “by asking” and the owner found it indirect. These visitors are being offered a new way to do a job they already do. Say that: this is the new way, it is easier, and here is what you can manage with it. The agent should empathize, then check that each heading makes sense to that person.",
+      "for": "every page",
+      "approved": "2026-12-16"
+    },
+    {
+      "id": "shorter-and-use-the-space",
+      "lesson": "Shorter, and use the space",
+      "why": "Lines under headings often ran to three rows, sometimes in a narrow column with the whole width free. Headings did too. Being concise or using the width would have solved most of them.",
+      "for": "every page",
+      "approved": "2026-12-16"
+    },
+    {
+      "id": "a-stray-card-is-worse",
+      "lesson": "A stray card is worse than none",
+      "why": "A small note with a fake order sat under some text and did nothing. If you use a card, use it properly.",
+      "for": "every page",
+      "approved": "2026-12-16"
+    },
+    {
+      "id": "alignment-shows",
+      "lesson": "Alignment shows",
+      "why": "Things placed a little off their heading, or a chat and a phone pushed to opposite ends of a huge colored panel, looked careless. The panel was bigger than what it held.",
+      "for": "every page",
+      "approved": "2026-12-16"
+    },
+    {
+      "id": "the-example-is-a-prop",
+      "lesson": "The example is a prop",
+      "why": "A page invented a small maker and drew its goods so fondly that two sections read as features of that shop. The page was about making the thing with AI and putting it on Embarko. The shop only shows it. What the visitor should leave with is “mine could do that”, whatever they sell or do.",
+      "for": "every page",
+      "approved": "2026-12-16"
+    },
+    {
+      "id": "color-goes-where-it-is",
+      "lesson": "Color goes where it is needed",
+      "why": "Four strong, solid color blocks filled the width one after another and were too much. The owner asked for gradients, blurred and pastel, and for color only where it does something. The website itself is mostly white, with soft color behind a picture.",
+      "for": "every page",
+      "approved": "2026-12-16"
+    },
+    {
+      "id": "the-opening-was-liked-and",
+      "lesson": "The opening was liked and slightly overboard",
+      "why": "A drawn scene filled the whole first screen, edge to edge. The owner thought it might sit better in a container or a window, with the scene inside it. How far to go depends on the subject and the page.",
+      "for": "every page",
+      "approved": "2026-12-16"
+    },
+    {
+      "id": "the-finished-app-is-seen",
+      "lesson": "The finished app is seen where people open it",
+      "why": "In a proper browser window with its Embarko address, or on a phone. A floating drawing leaves people unsure what they are looking at.",
+      "for": "every page",
+      "approved": "2026-12-16"
+    },
+    {
+      "id": "talking-to-the-ai-was",
+      "lesson": "Talking to the AI was liked",
+      "why": "Chat windows and the AI doing the work showed visitors how they would build and use this. It is what people will really see when they work, so do it properly, with the chat on one side. A picture that changed right after a request was what the page was remembered for. Showing a second group of people using the same app in their own way was a good section.",
+      "for": "every page",
+      "approved": "2026-12-16"
+    },
+    {
+      "id": "things-that-move-should-keep",
+      "lesson": "Things that move should keep going, at a good pace",
+      "why": "A demonstration that plays once is over before most people look. One that crawls loses them too.",
+      "for": "every page",
+      "approved": "2026-12-16"
+    },
+    {
+      "id": "room-to-breathe",
+      "lesson": "Room to breathe",
+      "why": "Sections too close together are a problem. White space is part of the design and has to be managed, between sections and inside them.",
+      "for": "every page",
+      "approved": "2026-12-16"
+    },
+    {
+      "id": "both-extremes-have-failed",
+      "lesson": "Both extremes have failed",
+      "why": "First, many tiny labels, small parts and things to press. Then, after limits were set, pages so bare that the owner called them skeletons. After that, color that was too strong. Each fix went too far. Aim for the middle with conviction.",
+      "for": "every page",
+      "approved": "2026-12-16"
+    },
+    {
+      "id": "the-team-is-trusted",
+      "lesson": "The team is trusted",
+      "why": "The owner wants the AI to think like a product design team, work out what a page needs by itself and give each page its own character. It should be free to surprise.",
+      "for": "every page",
+      "approved": "2026-12-16"
+    }
+  ]
+}
