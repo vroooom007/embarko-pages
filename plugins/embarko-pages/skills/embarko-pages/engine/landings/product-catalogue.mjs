@@ -137,6 +137,14 @@ export default {
     data: ["It keeps your products and photos", "Products, photos and orders are saved on Embarko, with nothing to set up. Or connect your own database."],
     schedule: ["New prices from your sheet every Monday", "Connect your Google Sheet and ask your AI to set this up. It runs even when nobody has the catalogue open."],
   } },
+  opened: "both",
+  search: {
+    phrase: "product catalogue", also: ["online catalogue", "digital catalogue", "price list"],
+    asked: ["How do I make a product catalogue online?", "How do I keep prices up to date in my catalogue?", "Can customers order from a catalogue?"],
+    found: "Templates and catalogue makers. They start from a blank layout, and most end in a file to send.",
+    only: "A catalogue made from photos and a price list by talking to an AI, changed the same way, with the same link.",
+    path: "/use-cases/product-catalogue",
+  },
   audience: {
     person: "Ruth, 47, owns a workshop with six people that makes about 120 products and sells them to sixty shops, plus anyone who writes in. She looks after the catalogue herself, after the orders are packed. She uses ChatGPT for emails to customers and has never made anything else with it.",
     today: "Prices sit in a spreadsheet, photos on her phone. Once a year she, or a designer she pays, lays out a PDF. She emails it to every shop. When something changes she writes another email, or waits for next year's.",
@@ -186,8 +194,8 @@ export default {
     app: phone({ address, label: "The catalogue on a phone, as it is made", cls: "pc-hand" }, `<div class="pc-ph"><b>Brushes for the house</b><ul>${["pastry", "whisk", "dish", "mushroom"].map((k) => `<li><i>${brush(k)}</i><span>${k === "pastry" ? '<mark data-to="3">IMG_2217?</mark><span data-from="4">Pastry brush</span>' : range[k].n}</span><span>${k === "whisk" ? '<mark data-to="3">Price?</mark><span data-from="4">$24</span>' : "$" + range[k].p}</span></li>`).join("")}</ul></div>`).replace(address + "</span></div></div></div>", `<b data-where>${address}</b></span></div></div></div>`) })}
 </section>
 <section id="new" class="pc-new">
-  ${words({ title: "Change a price or add a product by telling your AI", line: "Check the new price on a preview. Customers see it when you say yes. Anyone you let edit can do it too." })}
-  ${work({ side: "right", cls: "pc-arrive", chat: chat({ ai: "ChatGPT", title: "Catalogue changes", messages: [
+  ${words({ align: "split", title: "Change a price or add a product by telling your AI", line: "Check the new price on a preview. Customers see it when you say yes. Anyone you let edit can do it too." })}
+  ${work({ side: "right", tone: "stone", cls: "pc-arrive", chat: chat({ ai: "ChatGPT", title: "Catalogue changes", messages: [
     { me: "The bench brush is $20 now. And add this one: radiator brush, 64 cm, $22.", files: [{ name: "IMG_3108.jpg", picture: snap("radiator", 80, "#bcb1a4", 0.22) }], step: 1 },
     { ai: "Both are on a preview for you to check. Shall I put them live?", step: 2 }, { me: "Yes", step: 3 }, { ai: "Done. Your customers see it at the same link.", used: "Updated the app", step: 4 }] }),
     app: win({ address, label: "The sample catalogue, with a new price on the bench brush and a new product on the last peg", cls: "pc-wall pc-live" }, `${shop("<span data-count>25 products</span>")}<ul class="pc-rail" aria-label="Five brushes. The bench brush has a new price and the radiator brush is new.">${peg("bench").replace("$19", "$20").replace('"pc-tag"', '"pc-tag is-news"')}${peg("whisk")}${peg("clothes")}${peg("dish")}${peg("radiator")}</ul>`).replace(address + "<span", `<b data-where>${address}</b><span`) })}
@@ -201,7 +209,7 @@ export default {
   <ul class="pc-three" tabindex="0" aria-label="Three more sample catalogues, on phones">${kinds.map((k) => `<li>${stage("own", phone({ address: k.address, label: k.title }, k.app))}<h3>${k.title}</h3><p>${k.line}</p></li>`).join("")}</ul>
 </section>
 <section id="can" class="pc-can">
-  ${words({ title: "Add orders, search and a print version to your catalogue", line: "Your AI made it, so you can ask it for more. Here are four things to start with." })}
+  ${words({ title: "Add orders, search and a print version to your catalogue", line: 'Your AI made it, so you can ask it for more. The catalogue can also use <a href="https://embarko.ai/docs/ai">AI that works inside your app</a>.' })}
   ${cells([
     { size: "wide", tone: "stone", title: "Shops order at their own prices", line: "A second catalogue from the same list, behind a password you set. They fill in how many, and the order lands in your Gmail once you connect it.", picture: `${win({ address: "thistle-row-trade.embarko.app", who: "With a password", label: "An order from a shop", cls: "pc-trade" }, `<b class="pc-shop">Harbour Street Hardware</b><table><caption class="eb-sr">The shop’s order</caption><thead><tr><th scope="col">Product</th><th scope="col">Each</th><th scope="col">Quantity</th><th scope="col">Sum</th></tr></thead><tbody>${row("dish", "$6.00", 24, "$144")}${row("pastry", "$5.50", 12, "$66")}${row("clothes", "$13.00", 6, "$78")}${row("whisk", "$12.00", 10, "$120")}</tbody></table><p class="pc-send"><span>Total <b>$408</b></span><span class="pc-btn">Send the order</span></p>`)}<p class="pc-mail">${logo("Gmail")}<span><b>New order, $408</b><small>Harbour Street Hardware, just now</small></span></p>` },
     { size: "third", tone: "stone", title: "Buyers search in their own words", line: "They type what they need, and AI inside the catalogue finds it. There’s no AI key to set up.", picture: phone({ address, label: "Searching the catalogue on a phone", cls: "pc-ask-ph" }, `<div class="pc-find"><p><svg viewBox="0 0 24 24" class="eb-i" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>clean a tall vase</p><i style="--c:${range.bottle.c}">${brush("bottle")}</i><b>Bottle brush, $14</b><small>34 cm long, so it reaches the bottom. The wire bends.</small></div>`) },

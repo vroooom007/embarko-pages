@@ -3,7 +3,7 @@
 // It is the hero, the pile of old files, the app, the evening and the answer to "greener".
 import assert from "node:assert/strict";
 import { iso, box, poly } from "../kit/art.mjs";
-import { words, stage, win, phone, chat, work, story, cells, asks } from "../kit/house.mjs";
+import { words, stage, win, phone, screens, chat, work, story, cells, asks } from "../kit/house.mjs";
 
 /* ---- the room ---- */
 const at = iso({ ox: 520, oy: 330, scale: 74 });
@@ -50,6 +50,14 @@ export default {
   palette: ["#e08a60", "#f0c878", "#7d9a5b"],
   embarko: ["versions", "data", "domain", "alerts"],
   sample: { rows: "Every choice and approval", files: "Plans, fabrics and photos", next: "Moss chair, waiting for your yes", domain: "rooms.example.com" },
+  opened: "both",
+  search: {
+    phrase: "room design", also: ["interior design presentation", "design approval", "share with clients"],
+    asked: ["How do I present a room design to a client?", "How do clients approve a design online?", "Can my client see different fabrics?"],
+    found: "Presentation templates, drawing software and advice on mood boards. They explain how to lay out a deck and stop when it is sent.",
+    only: "One room the client can change, price and approve on the page, and how to make it with the AI you already use.",
+    path: "/use-cases/room-design",
+  },
   audience: {
     person: "Leena, 38, runs an interior design studio with one assistant and five homes on the go. Good with drawing software, uses ChatGPT for letters.",
     today: "She renders the room, lays it out in a deck, exports a PDF and emails it. Every change means doing the last three again.",
@@ -92,9 +100,9 @@ ${story({ title: "Make the room page with your AI", line: "You bring the design.
     { name: "Your client opens it", line: "On the phone in their hand, in the room you’re talking about. Nothing to install and no account to make.", picture: phone({ address, label: "The room on a client’s phone" }, `<div class="rd-ph">${room({ fabric: "moss", view: close })}<b>Living room</b><p>Armchair in moss green</p><ul>${["rust", "moss", "blue"].map((f) => `<li${f === "moss" ? ' class="is-on"' : ""}>${swatch(f)}</li>`).join("")}</ul><p class="rd-total"><span>The room</span><b>$4,180</b></p><span class="rd-btn">Approve this room</span></div>`) },
   ] })}
 <section id="holds">
-  ${words({ align: "split", title: "Show fabrics, prices and approval at one link", line: "The things designers usually send as four attachments." })}
+  ${words({ align: "split", title: "Show fabrics, prices and approval at one link", line: 'Four attachments, in one place. Read <a href="https://embarko.ai/docs/lock">how private apps work</a>.' })}
   ${cells([
-    { size: "wide", tone: "page", title: "The room by day and in the evening", line: "Ask for the same room with the lamps on. It’s when your client will sit there.", picture: win({ address, label: "The room page, set to the evening", cls: "rd-eve" }, room({ night: true, fabric: "rust", label: "The same room in the evening, lit by one floor lamp" })) },
+    { size: "wide", tone: "page", title: "The room in the evening, on a laptop or a phone", line: "Ask for the same room with the lamps on. Your client can look at it on the sofa it’s about.", picture: screens({ address, label: "The room page in the evening" }, { laptop: `<div class="rd-eve">${room({ night: true, fabric: "rust", label: "The same room in the evening, lit by one floor lamp" })}</div>`, phone: `<div class="rd-ph rd-dusk">${room({ night: true, fabric: "rust", view: close })}<b>Living room</b><p>In the evening, lamps on</p><ul>${["rust", "moss", "blue"].map((f) => `<li${f === "rust" ? ' class="is-on"' : ""}>${swatch(f)}</li>`).join("")}</ul><span class="rd-btn">Approve this room</span></div>` }) },
     { size: "third", tone: "page", title: "Fabrics, close up", line: "Your own photos, with the mill and the number to order.", picture: `<ul class="rd-board"><li class="f1">Moss wool</li><li class="f2">Clay linen</li><li class="f3">Oak, oiled</li><li class="f4">Cream bouclé</li></ul>` },
     { size: "third", tone: "page", title: "Every piece and its price", line: "Swap one thing and the total follows.", picture: `<table class="rd-list"><caption class="eb-sr">Pieces in the room</caption><tbody><tr><th scope="row">Armchair</th><td>$640</td></tr><tr><th scope="row">Oak desk</th><td>$1,150</td></tr><tr><th scope="row">Clay rug</th><td>$890</td></tr><tr><th scope="row">Window bench</th><td>$1,500</td></tr><tr class="sum"><th scope="row">The room</th><td>$4,180</td></tr></tbody></table>` },
     { size: "wide", tone: "page", title: "Approval from your client", line: "They approve the room they’re looking at. You can see what they chose and when.", picture: `<div class="rd-yes">${room({ fabric: "moss", view: close })}<div><b>Approved by Mina</b><p>Armchair in moss green<br>Thursday, 6:12 in the evening</p></div></div>` },
@@ -122,7 +130,7 @@ ${asks({ title: "Ask your AI for more later", line: "Say it the way you’d say 
 .rd-pile{position:relative;aspect-ratio:1.36}.rd-pile li{position:absolute;width:54%;padding:12px;background:#fffdf8;border-radius:4px;box-shadow:0 0 0 1px rgba(26,25,22,.07),0 24px 44px -24px rgba(26,25,22,.5);font-size:15px}.rd-pile svg{background:#f6efe3}.rd-pile span{display:block;margin:0 4px 10px}
 .rd-pile .a{left:0;top:4%;rotate:-7deg}.rd-pile .b{right:2%;top:0;rotate:5deg}.rd-pile .c{left:5%;bottom:3%;rotate:4deg}.rd-pile .d{right:0;bottom:0;rotate:-3deg}
 .rd-ph b{display:block;margin-top:14px;font-size:20px;font-weight:600;letter-spacing:-.02em}.rd-ph p{color:var(--muted);font-size:15px}.rd-ph .rd-room{border-radius:14px;background:#f6e6d2}.rd-ph ul{display:flex;gap:16px;margin:16px 4px 18px}.rd-ph .is-on .rd-sw{box-shadow:0 0 0 3px #fff,0 0 0 5px #1a1916}.rd-ph .rd-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;border-top:1px solid var(--line-2)}.rd-ph .rd-total b{margin:0;color:var(--text)}.rd-btn{display:grid;place-items:center;height:48px;margin-top:16px;border-radius:12px;background:#8a4424;color:#fff;font-weight:500}
-.rd-eve{max-width:660px}.rd-eve .eb-app{padding:0;background:radial-gradient(50% 60% at 34% 30%,#5a4a78,transparent 72%),linear-gradient(160deg,#272c5c,#151a3a)}
+.eb-app:has(>.rd-eve){padding:0}.rd-eve .rd-room{display:block;width:84%}.rd-dusk .rd-room{background:#1f2450!important}.rd-eve{background:radial-gradient(50% 60% at 34% 30%,#5a4a78,transparent 72%),linear-gradient(160deg,#272c5c,#151a3a)}
 .rd-board{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:100%;max-width:320px;font-size:15px}.rd-board li{display:flex;align-items:flex-end;aspect-ratio:1;padding:12px;border-radius:12px;box-shadow:0 18px 30px -20px rgba(80,40,10,.7)}
 .rd-board .f1{background:repeating-linear-gradient(45deg,#0000 0 3px,#ffffff1f 3px 5px),#56713a;color:#fff}.rd-board .f2{background:repeating-linear-gradient(0deg,#0000 0 4px,#ffffff2b 4px 6px),repeating-linear-gradient(90deg,#0000 0 4px,#0000000d 4px 6px),#9c4a26;color:#fff}.rd-board .f3{background:repeating-linear-gradient(92deg,#0000 0 14px,#7a4a2a30 14px 16px,#0000 16px 23px,#7a4a2a1c 23px 24px),#d9a06f;color:#2c1a0d}.rd-board .f4{background:radial-gradient(circle at 30% 30%,#fffaf0 0 3px,#0000 4px) 0 0/13px 11px,#eee0c6;color:#2c1a0d}
 .rd-list{width:100%;max-width:340px;border-collapse:collapse;background:#fff;border-radius:14px;overflow:clip;box-shadow:0 0 0 1px rgba(26,25,22,.07),0 24px 50px -28px rgba(26,25,22,.45);font-size:16px}.rd-list :is(th,td){padding:13px 18px;font-weight:400;text-align:left;border-bottom:1px solid var(--line)}.rd-list td{text-align:right;font-variant-numeric:tabular-nums}.rd-list .sum *{border:0;font-weight:600}

@@ -17,8 +17,8 @@ const inside = (html, attribute) => {
   }
   return html.slice(open.index);
 };
-export function inspectDiscovery(html, { subject, access, lines, hooks = ["data-result", "data-proof"], mode = "preview", others = [] }) {
-  const issues = [];
+export function inspectDiscovery(html, { subject, access, lines, hooks = ["data-result", "data-proof"], mode = "preview", others = [], search }) {
+  const issues = [], advice = [];
   const say = (ok, text) => ok || issues.push(text);
   const title = decode(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? "");
   const description = decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "");
@@ -31,6 +31,17 @@ export function inspectDiscovery(html, { subject, access, lines, hooks = ["data-
   for (const o of others) {
     say(o.title !== title, `Same title as ${o.slug}.`);
     say(o.description !== description, `Same description as ${o.slug}.`);
+  }
+  // Found under the words people type. The title, the first heading and the address decide most of it.
+  if (search) {
+    const has = (t, phrase) => { const said = ` ${t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ")} `; return phrase.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2).every((w) => said.includes(" " + w.replace(/(ies|s|y)$/, ""))); };
+    const top = words(main.match(/<section\b[\s\S]*?<\/section>/)?.[0].replace(/<div class="eb-(?:win|phone|chat|stage)[\s\S]*/, "") ?? ""), heads = [...main.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => words(m[1]));
+    say(has(title, search.phrase), `The title leaves out “${search.phrase}”, the words people search. It counts more than anything else on the page.`);
+    say(has(top, search.phrase), `Neither the first heading nor the line under it says “${search.phrase}”.`);
+    say(has(search.path.split("/").pop(), search.phrase), `The address ${search.path} leaves out “${search.phrase}”.`);
+    if (!heads.some((h) => [search.phrase, ...(search.also ?? [])].some((w) => has(h, w)))) advice.push(`No section heading uses “${search.phrase}” or another way people say it. One that does, where it is natural, helps a scanning person too.`);
+    for (const q of search.asked) if (!q.trim().split(/\s+/).filter((w) => w.length > 4).some((w) => text.toLowerCase().includes(w.toLowerCase().replace(/[^\p{L}]/gu, "").slice(0, 6)))) advice.push(`People ask “${q}”. Nothing on the page seems to answer it.`);
+    if (!/<a\b[^>]*href="https:\/\/embarko\.ai\/[a-z]/.test(main.replace(/<section data-kit[\s\S]*?<\/section>|<div class="bento-host">[\s\S]*/g, ""))) advice.push("No link from your own sections to another Embarko page. Where a reader would want more, link words that say what is there, such as how private apps work or the prices.");
   }
   say(/<html[^>]+lang="/.test(html), "Set the page language.");
   const levels = [...main.matchAll(/<h([1-6])\b/g)].map((m) => +m[1]);
@@ -65,11 +76,14 @@ export function inspectDiscovery(html, { subject, access, lines, hooks = ["data-
     say(/^https:\/\/[^/]+\/[a-z0-9/-]+$/.test(canonical ?? ""), "A release needs one absolute https canonical address.");
     say(html.includes(`<meta property="og:url" content="${canonical}"`), "og:url must match the canonical address.");
     try {
-      const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1]);
-      say(ld.url === canonical && ld.name === title && ld.description === description, "Structured data must match the visible title, description and address.");
+      const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1])["@graph"], of = (t) => ld.find((x) => x["@type"] === t);
+      say(of("WebPage").url === canonical && of("WebPage").name === title && of("WebPage").description === description, "Structured data must match the visible title, description and address.");
+      say(of("BreadcrumbList").itemListElement.at(-1).item === canonical, "The breadcrumb must end at this page.");
+      for (const q of of("FAQPage")?.mainEntity ?? []) say(text.includes(q.name.replace(/\s+/g, " ")) && text.includes(q.acceptedAnswer.text.replace(/\s+/g, " ").slice(0, 60)), `Structured data has a question the page does not show: “${q.name}”`);
+      say(html.includes(`type="text/markdown" title="This page for your AI" href="${canonical}.md"`), "Point to the Markdown version of the page.");
     } catch {
       say(false, "Structured data is missing or does not parse.");
     }
   }
-  return { issues, title, description, text };
+  return { issues, advice, title, description, text };
 }

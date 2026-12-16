@@ -8,7 +8,7 @@ export async function direct(brief) {
   return {
     brief,
     builtWith, newer,
-    read: ["references/team.md: how the work goes", "references/owner-notes.md: the approved lessons that fit this brief, fetched just now, each with its reason", "products/embarko.md: what is true about Embarko", "references/writing.md: the voice", "landings/README.md: the parts and the file"],
+    read: ["references/team.md: how the work goes", "references/owner-notes.md: the approved lessons that fit this brief, fetched just now, then what this person likes", "products/embarko.md: what is true about Embarko", "references/writing.md: the voice", "landings/README.md: the parts and the file"],
     look: ["library/house/home-1.jpg and home-2.jpg: the website’s own homepage", "library/house/use-cases.jpg: its use case page", ...exemplars.map((id) => `library/exemplars/${id}.jpg and ${id}-phone.jpg: a finished page`)],
     remember: "This is a landing page. Most visitors arrive here first and know nothing about Embarko. If it isn’t on this page, they leave without knowing it.",
     about: "The page is about the thing in the brief, made with the visitor’s AI and live on Embarko. The business you invent only shows it.",

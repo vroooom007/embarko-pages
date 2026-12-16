@@ -17,7 +17,19 @@ export function checkRelease(release) {
   if (!approvedBy?.trim()) throw Error("A release needs the name of the person who approved it");
   return { url: origin + path, origin };
 }
-export function metadata({ title, description }, release) {
+// What the page is, in the words machines share. Only things a visitor can also see. Embarko keeps the one id its own site uses.
+const plain = (html) => html.replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").trim();
+export function record({ title, description, questions, search, name }, { url, origin }) {
+  const org = { "@id": origin + "/#organization" }, steps = new URL(url).pathname.split("/").filter(Boolean);
+  const crumbs = [["Embarko", origin + "/"], ...(steps.length > 1 ? [["Use cases", `${origin}/${steps[0]}`]] : []), [name ?? title.replace(/ \| Embarko$/, ""), url]];
+  return { "@context": "https://schema.org", "@graph": [
+    { "@type": "WebPage", "@id": url + "#page", url, name: title, description, inLanguage: "en", isPartOf: { "@type": "WebSite", "@id": origin + "/#website", name: "Embarko", url: origin + "/", publisher: org }, about: { "@type": "Thing", name: search?.phrase ?? name ?? title }, mentions: { "@type": "SoftwareApplication", name: "Embarko", url: origin, applicationCategory: "BusinessApplication", operatingSystem: "Web", publisher: org }, primaryImageOfPage: { "@type": "ImageObject", url: url + "/social.jpg", width: 1200, height: 630 }, breadcrumb: { "@id": url + "#where" } },
+    { "@type": "Organization", ...org, name: "Embarko", url: origin },
+    { "@type": "BreadcrumbList", "@id": url + "#where", itemListElement: crumbs.map(([n, item], i) => ({ "@type": "ListItem", position: i + 1, name: n, item })) },
+    ...(questions?.length ? [{ "@type": "FAQPage", "@id": url + "#questions", isPartOf: { "@id": url + "#page" }, mainEntity: questions.map(([q, a]) => ({ "@type": "Question", name: plain(q), acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }] : []),
+  ] };
+}
+export function metadata({ title, description, questions, search, name }, release) {
   const live = checkRelease(release);
   const tags = [
     `<title>${esc(title)}</title>`,
@@ -35,16 +47,8 @@ export function metadata({ title, description }, release) {
       `<meta property="og:url" content="${esc(live.url)}">`,
       `<meta property="og:image" content="${esc(live.url)}/social.jpg">`,
       '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
-      `<script type="application/ld+json">${json({
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        name: title,
-        description,
-        url: live.url,
-        inLanguage: "en",
-        isPartOf: { "@type": "WebSite", name: "Embarko", url: live.origin + "/" },
-        publisher: { "@type": "Organization", name: "Embarko", url: live.origin + "/" },
-      })}</script>`,
+`<link rel="alternate" type="text/markdown" title="This page for your AI" href="${esc(live.url)}.md">`,
+      `<script type="application/ld+json">${json(record({ title, description, questions, search, name }, live))}</script>`,
     );
   return `<!-- meta -->\n${tags.join("\n")}\n<!-- /meta -->`;
 }

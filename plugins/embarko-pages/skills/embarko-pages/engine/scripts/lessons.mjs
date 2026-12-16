@@ -8,6 +8,8 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { tasteNotes, taste } from "./taste.mjs";
+import { newer } from "./update.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url)), kept = join(root, "lessons.json");
 const home = "vroooom007/embarko-pages", review = "vroooom007/embarko-lessons";
 export const everyPage = "every page";
@@ -39,11 +41,11 @@ ${lessons.map((l) => `**${l.lesson.replace(/([^.?!])$/, "$1.")}** ${l.why}${l.fo
 // Writes the notes this page should read, and what it was built with.
 export async function prepareNotes(brief) {
   const all = await latest(), used = forBrief(all, brief), engine = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version;
-  writeFileSync(join(root, "references/owner-notes.md"), notes(used));
+  writeFileSync(join(root, "references/owner-notes.md"), notes(used) + tasteNotes());
   mkdirSync(join(root, "build"), { recursive: true });
-  const record = { brief, engine, lessons: all.version, from: all.from, used: used.map((l) => l.id), at: new Date().toISOString() };
+  const record = { brief, engine, lessons: all.version, from: all.from, used: used.map((l) => l.id), taste: taste().notes.length + taste().pages.length, at: new Date().toISOString() };
   writeFileSync(join(root, "build/built-with.json"), JSON.stringify(record, null, 2) + "\n");
-  return { ...record, newer: all.engine && all.engine !== engine ? `Engine ${all.engine} is out and this folder has ${engine}. Tell the person once. They update the plugin, then run its start script again.` : undefined };
+  return { ...record, newer: newer(all.engine, engine) ? `Engine ${all.engine} is out and this folder has ${engine}. Run node scripts/update.mjs, read SKILL.md again, then run this again.` : undefined };
 }
 export function problems(l) {
   const wrong = [], whole = [l.lesson, l.why, l.for, l.not, ...(l.words ?? [])].filter(Boolean).join(" ");

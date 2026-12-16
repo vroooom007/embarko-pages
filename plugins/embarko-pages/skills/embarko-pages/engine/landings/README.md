@@ -14,6 +14,8 @@ export default {
   make: "Show the whole room first…",   // goes into the copied prompt: what the visitor's AI should make
   closing: "Send the room, not another PDF",  // the heading on the closing card
   audience: { person, today, pain, words: ["…", "…", "…"], wants, doubts },  // the one person this page is for
+  opened: "phone",           // where people open the finished thing most: phone, laptop or both
+  search: { phrase, also: ["…"], asked: ["…", "…", "…"], found, only, path: "/use-cases/…" },  // what people type to find this: ../references/search.md
   vision: { visitor, arrives, before, promise, learned, world, signature, rejected: ["…", "…"] },  // learned: what others' pages taught you
   answers: [["What is this, for someone like me?", "top"], …],  // each question and the id that answers it
   questions: [["Does it replace my drawing software?", "…"], …], // three to six about this subject
@@ -42,6 +44,7 @@ The website's header, questions, closing card, footer, type and buttons. The kit
 | `stage(tone, html, { fill, cls })` | A colored ground behind a picture. `page` is your own `palette`, softened and blurred. Or the website's sky, lilac, peach, mint, sun, stone and sea (dark), or `own` with your own `--g` background. `soft("#cf6f43")` gives you one calm color to use yourself. `fill` lets a drawn scene reach the edges. |
 | `class="eb-full"` on a section | Runs edge to edge. Give it your own ground and text color. |
 | `win({ address, who, label }, html)` and `phone(…)` | The app as people open it: a real browser window with its Embarko address, or a phone with its browser. `who` is read aloud, not drawn. |
+| `screens({ address, who, label }, { laptop, phone })` | The same app on a laptop with a phone in front of it. On a small screen the phone takes over, so a visitor holding a phone sees the phone version. Make the phone a layout of its own, not the laptop squeezed. |
 | `chat({ ai, title, messages, typing, cls })` | **The only way to show someone talking to an AI.** A whole chat window with its message box, so a visitor sees where they would type. Messages take files, photos, a pasted Embarko prompt, a result card, a live link and a `step`. `cls: "is-slim"` beside other things. |
 | `work({ chat, app, side })` | **The AI at work.** A chat on one side and the app it changes on the other, sized to each other. Give messages a `step` and it plays: the request is typed, the answer comes, the app changes. In the app, `data-from="3"` appears at step 3 and `data-to="2"` leaves after step 2. `side: "right"` swaps them. |
 | `story({ title, steps })` | Two to four steps beside a large picture that changes with them. |
@@ -62,8 +65,15 @@ Put `data-choice` on the control and `data-result` on what changes, with the sta
 
 For a demonstration of your own, write each state as a function and hand them over: `embarko.loop(element, [first, second, third], { every: 1900, rest: 2600 })`. The first function describes how the page already looks. It runs only while on screen, waits under the mouse, stops when the visitor presses something inside, comes with a pause button, and never runs for people who ask for less motion. `embarko.calm` tells you if they did.
 
+## Phones
+
+More people open things on a phone than you expect: a customer, a driver, a parent, someone in a shop. `opened` says what is true for this one. For `phone` or `both`, the page has to show the thing on a phone, on every screen size. For `phone`, show it near the top. On a small screen, show phones rather than tiny laptop windows.
+
 ## What fails a page
 
+- Two sections in a row that look like the same slide: the same arrangement, the same kind of picture, the same ground. Change one of the three. If they are meant as a pair, put `data-pair="why"` on the second.
+- A thing people open on a phone that is never shown on one
+- A title, first heading or address without the words people search for
 - A question in `answers` with nowhere on the page that answers it, or most of them left to the list at the bottom
 - No explanation of what Embarko does
 - A conversation outside a chat window

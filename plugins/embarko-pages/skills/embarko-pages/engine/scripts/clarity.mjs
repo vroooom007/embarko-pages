@@ -33,7 +33,8 @@ export async function inspectClarity(p) {
     const homes = own.filter((s) => s.querySelector("[data-choice]"));
     if (homes.length > 2) advice.push(`${homes.length} sections ask the visitor to operate something. Keep the one or two that teach the most.`);
     // Holes: a tall run of page with nothing on it.
-    const boxes = [...main.querySelectorAll("h1,h2,h3,p,li,button,svg,img,.eb-stage,.eb-win,.eb-phone,.eb-chat,summary,.cta-p,section.eb-full")].filter(shown).map((e) => e.getBoundingClientRect()).map((b) => [b.top + scrollY, b.bottom + scrollY]).sort((a, b) => a[0] - b[0]);
+    const says = [...main.querySelectorAll("div,span,b,small,td,th,figcaption")].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()));
+    const boxes = [...main.querySelectorAll("h1,h2,h3,p,li,button,svg,img,.eb-stage,.eb-win,.eb-phone,.eb-chat,summary,.cta-p,section.eb-full"), ...says].filter(shown).map((e) => e.getBoundingClientRect()).map((b) => [b.top + scrollY, b.bottom + scrollY]).sort((a, b) => a[0] - b[0]);
     let end = boxes[0]?.[1] ?? 0;
     for (const [a, b] of boxes) { if (a - end > (wide ? 330 : 240)) faults.push(`${Math.round(a - end)}px of empty page, ${Math.round(end)}px from the top. Close the gap or put something worth seeing there.`); end = Math.max(end, b); }
     // Air. Measured between what people see, whatever the margins say.
@@ -73,6 +74,11 @@ export async function inspectClarity(p) {
       const cards = [...s.querySelectorAll("div,aside,figure,li")].filter((e) => shown(e) && !e.closest(".eb-stage,.eb-win,.eb-phone,.eb-chat,.eb-cells,.eb-asks") && getComputedStyle(e).boxShadow !== "none" && e.offsetWidth < 460 && e.offsetHeight < 280 && e.innerText.trim() && e.innerText.trim().split(/\s+/).length < 30);
       if (cards.length === 1) advice.push(`${name(s)}: a small card stands by itself, “${cards[0].innerText.trim().slice(0, 30).replace(/\n/g, " ")}”. What would a visitor miss without it?`);
     }
+    // Cards whose picture is a scrap on a big colored ground. One is calm. A row of them is filler.
+    if (wide) for (const s of own) {
+      const small = [...s.querySelectorAll(".eb-cell .eb-stage:not(.is-fill)")].filter((st) => { if (!shown(st)) return false; const b = st.getBoundingClientRect(), parts = [...st.children].map((e) => e.getBoundingClientRect()).filter((r) => r.width); return parts.length && parts.reduce((n, r) => n + r.width * r.height, 0) / (b.width * b.height) < 0.34; });
+      if (small.length > 2) advice.push(`${name(s)}: ${small.length} pictures are a small piece on a large colored ground. Show the thing itself, larger and in use, or tell fewer of them.`);
+    }
     // Pictures carry a landing page. Measure how much of it they are.
     const height = own.reduce((n, s) => n + s.offsetHeight, 0) * innerWidth;
     const top = [...main.querySelectorAll(":scope > section:not([data-kit]) :is(.eb-stage,.eb-win,.eb-phone,.eb-chat,svg,img)")].filter((e) => shown(e) && !e.parentElement.closest(".eb-stage,.eb-win,.eb-phone,.eb-chat,svg") && e.getBoundingClientRect().width > 120);
@@ -82,10 +88,20 @@ export async function inspectClarity(p) {
     const shape = (s) => { const w = s.querySelector("h1,h2"), pic = [...s.querySelectorAll(".eb-stage,.eb-win,.eb-phone,.eb-chat,svg,img")].find((e) => e.getBoundingClientRect().width > 200); if (!w || !pic) return "words only"; const a = w.getBoundingClientRect(), b = pic.getBoundingClientRect(); return a.bottom <= b.top + 2 ? (getComputedStyle(w).textAlign === "center" ? "centered words over a picture" : "words over a picture") : a.right <= b.left + 2 ? "words left, picture right" : b.right <= a.left + 2 ? "picture left, words right" : "words on the picture"; };
     const shapes = own.map(shape);
     if (wide) for (const s of new Set(shapes)) { const n = shapes.filter((x) => x === s).length; if (n > 3 && n > own.length / 2) advice.push(`${n} of ${own.length} sections are “${s}”. Give the page another rhythm.`); }
+    // Two sections in a row that look like the same slide. Words, ground and what is shown all have to match.
+    const shows = (s, i) => { const n = (q) => [...s.querySelectorAll(q)].filter((e) => shown(e) && !e.parentElement.closest(q)).length, chat = n(".eb-chat"), app = n(".eb-win,.eb-phone"); if (s.querySelector(".eb-cells")) return "a row of cards"; if (s.querySelector(".eb-rows")) return "steps beside a picture"; if (chat && app) return "a chat beside an app"; if (chat) return "a chat"; if (n(".eb-phone") > 1) return "a row of phones"; if (n(".eb-phone") && n(".eb-win")) return "a laptop and a phone"; if (n(".eb-phone")) return "a phone"; if (n(".eb-win")) return "an app window"; return "its own picture " + i; };
+    const ground = (s) => { const own = getComputedStyle(s).backgroundColor, st = [...s.querySelectorAll(".eb-stage")].find(shown); return (/rgba\(0, 0, 0, 0\)|rgb\(255, 255, 255\)/.test(own) ? "" : own + " ") + (st ? "on " + ([...st.classList].find((c) => /^eb-(page|sky|lilac|peach|mint|sun|stone|sea|own)$/.test(c)) ?? "color") : "on white"); };
+    if (wide) sections.slice(1).forEach((b, i) => {
+      const a = sections[i], same = [shape(a) === shape(b), ground(a) === ground(b), shows(a, i) === shows(b, i + 1)];
+      const pair = b.dataset.pair || a.dataset.pair, text = `${name(a)} and ${name(b)} come one after the other and look alike: ${shape(b)}, ${shows(b, i + 1).replace(/ \d+$/, "")}, ${ground(b)}.`;
+      if (same.every(Boolean)) pair ? advice.push(text + " You marked them as a pair: " + pair) : faults.push(text + " Change how one is arranged, what it shows or its ground. If they are meant as a pair, say why in data-pair on the second.");
+      else if (same[0] && same[2]) advice.push(text.replace(/, on [^,]*\.$/, ".") + " Only the color differs. Would another arrangement wake the reader up?");
+    });
+    const devices = (q) => [...main.querySelectorAll(q)].filter((e) => shown(e) || (e.closest("[data-story]") && e.getClientRects().length)), phones = devices(".eb-phone"), firstPhone = sections.findIndex((s) => phones.some((f) => s.contains(f)));
     if (tiny.size) faults.push(`Too small to read: ${[...tiny].slice(0, 5).join(", ")}. Use 13px or more.`);
     if (caps.size) faults.push(`All capitals: ${[...caps].slice(0, 4).join(", ")}. Use normal sentences.`);
     if (broken.size) advice.push(`Short names break over two lines: ${[...broken].slice(0, 5).map((t) => `“${t}”`).join(", ")}.`);
     if (sizes.size > 11) advice.push(`${sizes.size} text sizes (${[...sizes].sort((a, b) => a - b).join(", ")}px). Fewer look more deliberate.`);
-    return { faults, advice, totals: { sections: sections.length, own: own.length, pictures: seen, sizes: sizes.size, shapes, usual, air, headings } };
+    return { faults, advice, totals: { sections: sections.length, own: own.length, pictures: seen, sizes: sizes.size, shapes, phones: phones.length, windows: devices(".eb-win").length, firstPhone, usual, air, headings } };
   });
 }

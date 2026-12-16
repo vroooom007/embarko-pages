@@ -56,6 +56,12 @@ export function phone({ address, label, cls = "" }, body) {
   return `<div class="eb-phone ${cls}" role="group" aria-label="${esc(label ?? address + " on a phone")}"><div><div class="eb-status" aria-hidden="true"><b>9:41</b><i></i><svg viewBox="0 0 62 14" aria-hidden="true"><path d="M1 13V9h3v4zM6 13V7h3v6zM11 13V4h3v9zM16 13V1h3v12z"/><path d="M26 5q6-5 12 0l-1.6 1.8q-4.400-3.600-8.800 0zM29 8.600q3-2.400 6 0L32 12z"/><rect x="43.500" y="2" width="15" height="9.500" rx="2.800" fill="none" stroke="currentColor"/><rect x="45" y="3.500" width="12" height="6.500" rx="1.500"/></svg></div><div class="eb-screen">${body}</div><div class="eb-tab"><span class="eb-url">${icon(I.lock)}${where(address)}</span></div></div></div>`;
 }
 
+// The same app on a laptop and on a phone, side by side. On a small screen the phone takes over, so people see what they would get.
+// laptop and phone are two layouts of the same thing. Give them different ids if they have any.
+export function screens({ address, who = "", label }, { laptop, phone: small }) {
+  return `<div class="eb-screens">${win({ address, who, label: label && label + " on a laptop" }, laptop)}${phone({ address, label: label && label + " on a phone" }, small)}</div>`;
+}
+
 /* ---- for modules: talking to an AI ---- */
 export const ais = Object.keys(site.ai);
 // The only way to show somebody talking to an AI. A whole chat window with its message box.

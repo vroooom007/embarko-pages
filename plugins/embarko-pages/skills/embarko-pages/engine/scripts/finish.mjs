@@ -22,6 +22,7 @@ import { legacy, isHouse } from "./eras.mjs";
 import { inspectClarity } from "./clarity.mjs";
 import { kitQuestions } from "../kit/house.mjs";
 import { loadLanding } from "./landings.mjs";
+import { pageMarkdown } from "./markdown.mjs";
 import { inspectEffect } from "./inspect-effect.mjs";
 import { bundles } from "./assets.mjs";
 import { launchBrowser, verifyJourney, tasks, trials } from "./journeys.mjs";
@@ -57,7 +58,9 @@ const tmp = mkdtempSync(join(out, "bundle-"));
 if (landingIds.includes(slug) && !legacy.includes(slug)) {
   const spec = await loadLanding(slug);
   const html = readFileSync(join(root, "browser", slug + ".html"), "utf8");
-  issues.push(...inspectDiscovery(html, isHouse(slug) ? { lines: kitQuestions(spec).map((q) => words(q[1])), hooks: [] } : { subject: spec.subject, access: spec.access }).issues);
+  const read = inspectDiscovery(html, isHouse(slug) ? { lines: kitQuestions(spec).map((q) => words(q[1])), hooks: [], search: spec.search } : { subject: spec.subject, access: spec.access });
+  issues.push(...read.issues);
+  interactionFlags.push(...read.advice);
 }
 let browser, sheet;
 try {
@@ -114,6 +117,8 @@ try {
                   audit.clarity = seen.totals;
                   audit.review = [...audit.review.filter((r) => !/densest passage|wall of text|label contrast/i.test(r)), ...seen.advice];
                   audit.issues.push(...seen.faults);
+                  if (state === "initial") await onPhones(slug, width, seen.totals);
+                  if (state === "initial" && width === 1440) writeFileSync(join(out, "page.md"), await pageMarkdown(p));
                 }
                 for (const finding of audit.issues)
                   issues.push(width + "px: " + finding);
@@ -217,6 +222,15 @@ try {
 } finally {
   rmSync(tmp, { recursive: true, force: true });
   await browser?.close();
+}
+// Where people open the thing decides which screen they should see it on, on every screen.
+async function onPhones(slug, width, { phones, windows, firstPhone }) {
+  const { opened } = await loadLanding(slug);
+  if (opened === "laptop" || width === 320) return;
+  const here = width < 760 ? "On a phone" : "On a desktop";
+  if (!phones) issues.push(`${width}px: you say people open this on ${opened === "both" ? "a phone as well as a laptop" : "a phone"}. ${here}, the page never shows it on one. Use phone(), or screens() to show both.`);
+  else if (opened === "phone" && firstPhone > 1) interactionFlags.push(`${here}, the first phone comes in section ${firstPhone + 1}. People mostly open this on a phone, so let them see that near the top.`);
+  if (width < 760 && windows > phones + 2) interactionFlags.push(`On a phone, visitors see ${windows} laptop windows and ${phones} ${phones === 1 ? "phone" : "phones"}. Show them the phone version where you can. screens() swaps by itself.`);
 }
 // A first page is easy to build by following the example section by section. A visitor of two pages would notice.
 async function tooLike(slug) {

@@ -356,6 +356,7 @@ export async function inspectDesign(p, state) {
           const spots = Array.from({ length: 14 }, (_, i) => 0.04 + i * 0.07).flatMap((x) => [0.3, 0.6].map((y) => [b.left + b.width * x, b.top + b.height * y]));
           const hit = marks.find((e) => {
             if (el.contains(e) || e.closest("defs,clipPath,mask,pattern,symbol,.k-actions")) return false;
+            const own = el.closest(".eb-phone,.eb-win,.eb-chat"); if (own && !own.contains(e)) return false; // The words sit on a screen of their own, in front.
             const r = e.getBoundingClientRect(), frame = e.ownerSVGElement.getBoundingClientRect();
             if (frame.right < b.left || frame.left > b.right || frame.bottom < b.top || frame.top > b.bottom) return false; // The picture's edge hides it.
             if (!r.width || r.width > innerWidth * 0.6 || r.right < b.left || r.left > b.right || r.bottom < b.top || r.top > b.bottom) return false;
@@ -365,7 +366,9 @@ export async function inspectDesign(p, state) {
             for (let n = e.parentElement; n && n !== section; n = n.parentElement) solid *= +getComputedStyle(n).opacity;
             const m = e.getScreenCTM()?.inverse();
             if (solid < 0.35 || !m) return false;
-            const under = spots.filter(([x, y]) => e.isPointInFill(new DOMPoint(x, y).matrixTransform(m))).length;
+            // Paint outside the picture's own box is cropped, so nobody sees it.
+            const box = e.ownerSVGElement && getComputedStyle(e.ownerSVGElement).overflow !== "visible" ? e.ownerSVGElement.getBoundingClientRect() : null;
+            const under = spots.filter(([x, y]) => (!box || (x >= box.left && x <= box.right && y >= box.top && y <= box.bottom)) && e.isPointInFill(new DOMPoint(x, y).matrixTransform(m))).length;
             return under >= 2 && under < spots.length * 0.85; // All of it is paper behind the words.
           });
           if (hit) {

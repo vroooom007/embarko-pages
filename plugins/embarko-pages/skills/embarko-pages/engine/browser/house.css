@@ -35,6 +35,7 @@ body.v7 .cta a.cta-si { display: inline-flex; align-items: center; justify-conte
 /* Words */
 .v7 .eb-words { display: grid; }
 .v7 .eb-words p { margin-top: 18px; max-width: 44rem; font-size: var(--t-body); line-height: 1.5; color: var(--muted); }
+.v7 .eb-words p a { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .v7 .eb-words .cp { margin-top: 28px; }
 .v7 .eb-words.eb-center { justify-items: center; text-align: center; }
 .v7 .eb-center :is(h2, h3) { max-width: 26ch; }
@@ -132,6 +133,8 @@ body.v7 .cta a.cta-si { display: inline-flex; align-items: center; justify-conte
 .v7 .eb-chat.is-slim .eb-top .eb-ai { display: grid; }
 
 /* An AI at work: the chat on one side, what it changes on the other */
+.v7 .eb-screens { display: grid; grid-template-columns: minmax(0, 1fr) 270px; align-items: end; width: 100%; max-width: 1180px; } .v7 .eb-screens > .eb-win { grid-area: 1 / 1 / 2 / 3; margin-right: 150px; margin-bottom: 44px; } .v7 .eb-screens > .eb-phone { grid-area: 1 / 2; z-index: 1; width: 270px; }
+@media (max-width: 760px) { .v7 .eb-screens { grid-template-columns: minmax(0, 1fr); justify-items: center; } .v7 .eb-screens > .eb-win { display: none; } .v7 .eb-screens > .eb-phone { grid-area: auto; width: 100%; max-width: 310px; } }
 .v7 .eb-works { padding: clamp(18px, 3.4vw, 52px); }
 .v7 .eb-work { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(18px, 2.2vw, 32px); align-items: center; width: 100%; max-width: 1280px; }
 .v7 .eb-work.is-right { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } .v7 .eb-work.is-right > .eb-chat { order: 2; }
