@@ -11,7 +11,7 @@ What Embarko is: **everything you build with AI, live and working in one place. 
 
 ## First time only
 
-Run `npm install`. The render opens pages in Google Chrome. If it says no browser was found, ask the person before you run `npx playwright install chromium`, which downloads one.
+Run `npm install`. The render opens pages in Chrome, Edge or Brave. If it says no browser was found, ask the person before you run `npx playwright install chromium`, which downloads one.
 
 ## You are a product design team
 

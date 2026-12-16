@@ -2,7 +2,7 @@
 
 Make a landing page for Embarko from one sentence, with your AI.
 
-**You need** an AI that can work with files on your computer, such as Claude Code, Cursor or Codex, plus [Node](https://nodejs.org) 20 or newer and Google Chrome.
+**You need** an AI that can work with files on your computer, such as Claude Code, Cursor or Codex, plus [Node](https://nodejs.org) 20 or newer and Chrome, Edge or Brave.
 
 **1.** Open this folder in your AI.
 

@@ -2,7 +2,7 @@
 
 Make a landing page for [Embarko](https://embarko.ai) from one sentence, with your AI. It works out who the page is for, writes it, designs it, looks at it on a phone, a laptop and a large screen, and gives you a draft.
 
-**You need** [Node](https://nodejs.org) 20 or newer and Google Chrome.
+**You need** [Node](https://nodejs.org) 20 or newer and Chrome, Edge or Brave.
 
 ## Add it once
 
